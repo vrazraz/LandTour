@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+client/dist/
+
+# Database
+server/database/*.sqlite
+
+# Uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor directories
+.idea/
+.vscode/
+.cursor/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Old/backup directories
+LendTour/
+landos/
+
+
+

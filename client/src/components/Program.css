@@ -1,0 +1,130 @@
+/* ============================================
+   Program Section Styles
+   ============================================ */
+
+.program__title {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.program__timeline {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline-item {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timeline-item__icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-item__line {
+  width: 2px;
+  flex: 1;
+  min-height: 40px;
+  background: linear-gradient(to bottom, var(--color-terracotta), var(--color-cream-dark));
+  margin-top: var(--space-sm);
+}
+
+.timeline-item__content {
+  flex: 1;
+  background-color: var(--color-white);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
+}
+
+.timeline-item__content:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.timeline-item__title {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-forest);
+}
+
+.timeline-item__activities {
+  color: var(--color-stone);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.timeline-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.timeline-item__tag {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+.program__note {
+  text-align: center;
+  color: var(--color-stone);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: var(--space-xl);
+  margin-bottom: 0;
+}
+
+/* Mobile Styles */
+@media (max-width: 576px) {
+  .timeline-item {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .timeline-item__marker {
+    flex-direction: row;
+    gap: var(--space-md);
+  }
+
+  .timeline-item__line {
+    height: 2px;
+    width: auto;
+    flex: 1;
+    margin-top: 0;
+    margin-left: var(--space-sm);
+    background: linear-gradient(to right, var(--color-terracotta), var(--color-cream-dark));
+  }
+
+  .timeline-item__content {
+    padding: var(--space-md);
+  }
+}
+
+
+

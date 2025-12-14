@@ -1,0 +1,65 @@
+/* ============================================
+   Landing Page Styles
+   ============================================ */
+
+.landing {
+  min-height: 100vh;
+  background-color: var(--color-cream);
+}
+
+/* Loading Screen */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: var(--space-md);
+  color: var(--color-forest);
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-cream-dark);
+  border-top-color: var(--color-terracotta);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success Message */
+.success-message {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-lg);
+  background-color: var(--color-forest);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  animation: scaleIn 0.3s ease;
+}
+
+.success-message h3 {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-sm);
+}
+
+.success-message p {
+  color: var(--color-stone);
+  margin-bottom: var(--space-lg);
+}
+
+
+
