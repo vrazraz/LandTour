@@ -9,6 +9,7 @@ function ContactForm({ content, onSuccess }) {
     name: '',
     phone: ''
   })
+  const [privacyConsent, setPrivacyConsent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -29,6 +30,11 @@ function ContactForm({ content, onSuccess }) {
     const cleanPhone = formData.phone.replace(/\D/g, '')
     if (cleanPhone.length < 11) {
       setError('Введите корректный номер телефона')
+      return
+    }
+
+    if (!privacyConsent) {
+      setError('Необходимо согласие на обработку персональных данных')
       return
     }
 
@@ -135,9 +141,19 @@ function ContactForm({ content, onSuccess }) {
               )}
             </button>
 
-            <p className="contact__privacy">
-              Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
-            </p>
+            <div className="form-group-checkbox">
+              <input
+                type="checkbox"
+                id="privacy-consent"
+                name="privacy-consent"
+                className="form-checkbox"
+                checked={privacyConsent}
+                onChange={() => setPrivacyConsent(!privacyConsent)}
+              />
+              <label htmlFor="privacy-consent" className="form-label-checkbox">
+                Я согласен на <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">обработку моих персональных данных</a>
+              </label>
+            </div>
           </form>
         </div>
       </div>
