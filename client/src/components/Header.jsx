@@ -52,7 +52,7 @@ function Header({ onBookClick }) {
           </button>
         </nav>
 
-        <button 
+        <button
           className="header__burger"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Меню"
@@ -65,6 +65,3 @@ function Header({ onBookClick }) {
 }
 
 export default Header
-
-
-

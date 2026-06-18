@@ -111,7 +111,7 @@ router.put('/reorder', authenticateToken, (req, res) => {
     for (const item of order) {
       db.prepare('UPDATE gallery SET sort_order = ? WHERE id = ?').run(item.sort_order, item.id)
     }
-    
+
     saveDatabase()
 
     res.json({ message: 'Порядок обновлён' })

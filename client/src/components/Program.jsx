@@ -54,11 +54,11 @@ function Program({ content }) {
                 </div>
                 {index < days.length - 1 && <div className="timeline-item__line"></div>}
               </div>
-              
+
               <div className="timeline-item__content">
                 <h3 className="timeline-item__title">{day.title}</h3>
                 <p className="timeline-item__activities">{day.activities}</p>
-                
+
                 <div className="timeline-item__tags">
                   {day.activities.split(',').slice(0, 3).map((activity, i) => (
                     <span key={i} className="timeline-item__tag">
@@ -80,6 +80,3 @@ function Program({ content }) {
 }
 
 export default Program
-
-
-

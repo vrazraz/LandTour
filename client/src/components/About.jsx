@@ -57,8 +57,8 @@ function About({ content }) {
 
         <div className="about__grid">
           {benefits.map((benefit, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="benefit-card"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
@@ -82,6 +82,3 @@ function About({ content }) {
 }
 
 export default About
-
-
-

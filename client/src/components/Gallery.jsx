@@ -39,7 +39,7 @@ function Gallery({ images }) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
 
-  const galleryImages = images.length > 0 
+  const galleryImages = images.length > 0
     ? images.map(img => ({
         id: img.id,
         url: `/uploads/${img.filename}`,
@@ -59,13 +59,13 @@ function Gallery({ images }) {
   }
 
   const goToPrev = () => {
-    setCurrentIndex((prev) => 
+    setCurrentIndex((prev) =>
       prev === 0 ? galleryImages.length - 1 : prev - 1
     )
   }
 
   const goToNext = () => {
-    setCurrentIndex((prev) => 
+    setCurrentIndex((prev) =>
       prev === galleryImages.length - 1 ? 0 : prev + 1
     )
   }
@@ -83,13 +83,13 @@ function Gallery({ images }) {
 
         <div className="gallery__grid">
           {galleryImages.map((image, index) => (
-            <div 
-              key={image.id} 
+            <div
+              key={image.id}
               className="gallery__item"
               onClick={() => openLightbox(index)}
             >
-              <img 
-                src={image.url} 
+              <img
+                src={image.url}
                 alt={image.alt}
                 loading="lazy"
               />
@@ -102,7 +102,7 @@ function Gallery({ images }) {
       </div>
 
       {lightboxOpen && (
-        <div 
+        <div
           className="lightbox"
           onClick={closeLightbox}
           onKeyDown={handleKeyDown}
@@ -112,7 +112,7 @@ function Gallery({ images }) {
             <X size={24} />
           </button>
 
-          <button 
+          <button
             className="lightbox__nav lightbox__nav--prev"
             onClick={(e) => { e.stopPropagation(); goToPrev(); }}
           >
@@ -120,13 +120,13 @@ function Gallery({ images }) {
           </button>
 
           <div className="lightbox__content" onClick={(e) => e.stopPropagation()}>
-            <img 
-              src={galleryImages[currentIndex].url} 
+            <img
+              src={galleryImages[currentIndex].url}
               alt={galleryImages[currentIndex].alt}
             />
           </div>
 
-          <button 
+          <button
             className="lightbox__nav lightbox__nav--next"
             onClick={(e) => { e.stopPropagation(); goToNext(); }}
           >
@@ -143,6 +143,3 @@ function Gallery({ images }) {
 }
 
 export default Gallery
-
-
-

@@ -38,7 +38,7 @@ async function runTests() {
       name: 'Test User Health Check',
       phone: '+79990000000' // valid phone format for backend
     };
-    
+
     const leadRes = await fetch(`${BASE_URL}/api/leads`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -63,7 +63,7 @@ async function runTests() {
       const data = await leadsRes.json();
       const leads = data.leads || [];
       console.log(`✅ Protected route accessible. Retrieved ${leads.length} leads.`);
-      
+
       // Verify our test lead is there (it should be the most recent one)
       if (leads.length > 0 && leads[0].name === testLead.name) {
           console.log('✅ Verification: Most recent lead matches submitted test data.');
@@ -109,4 +109,3 @@ async function waitForServer(retries = 5, delay = 2000) {
         process.exit(1);
     }
 })();
-

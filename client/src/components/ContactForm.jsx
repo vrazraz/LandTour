@@ -20,7 +20,7 @@ function ContactForm({ content, onSuccess }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!formData.name.trim()) {
       setError('Введите ваше имя')
       return
@@ -40,7 +40,7 @@ function ContactForm({ content, onSuccess }) {
         name: formData.name.trim(),
         phone: formData.phone
       })
-      
+
       setFormData({ name: '', phone: '' })
       onSuccess?.()
     } catch (err) {
@@ -67,14 +67,14 @@ function ContactForm({ content, onSuccess }) {
                 <Phone size={20} />
                 <span>{content?.phone || '+7 (999) 123-45-67'}</span>
               </a>
-              
+
               {content?.telegram && (
                 <a href={content.telegram} target="_blank" rel="noopener noreferrer" className="contact__link">
                   <MessageCircle size={20} />
                   <span>Telegram</span>
                 </a>
               )}
-              
+
               {content?.whatsapp && (
                 <a href={content.whatsapp} target="_blank" rel="noopener noreferrer" className="contact__link">
                   <MessageCircle size={20} />
@@ -120,8 +120,8 @@ function ContactForm({ content, onSuccess }) {
 
             {error && <p className="contact__error">{error}</p>}
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="btn btn--primary btn--large contact__submit"
               disabled={loading}
             >
@@ -146,5 +146,3 @@ function ContactForm({ content, onSuccess }) {
 }
 
 export default ContactForm
-
-

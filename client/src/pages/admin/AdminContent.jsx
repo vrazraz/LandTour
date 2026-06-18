@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import axios from 'axios'
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Image, 
-  Users, 
+import {
+  LayoutDashboard,
+  FileText,
+  Image,
+  Users,
   LogOut,
   Save,
   Plus,
@@ -278,7 +278,7 @@ function AdminContent() {
                   onChange={(e) => handleIncludedChange(index, e.target.value)}
                   placeholder={`Пункт ${index + 1}`}
                 />
-                <button 
+                <button
                   type="button"
                   className="action-btn action-btn--danger"
                   onClick={() => removeIncludedItem(index)}
@@ -287,7 +287,7 @@ function AdminContent() {
                 </button>
               </div>
             ))}
-            <button 
+            <button
               type="button"
               className="btn btn--outline"
               onClick={addIncludedItem}
@@ -344,7 +344,7 @@ function AdminContent() {
             </div>
           </div>
 
-          <button 
+          <button
             className={`btn btn--primary admin-save-btn ${saved ? 'btn--success' : ''}`}
             onClick={handleSave}
             disabled={saving}
@@ -359,6 +359,3 @@ function AdminContent() {
 }
 
 export default AdminContent
-
-
-

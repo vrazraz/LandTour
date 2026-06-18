@@ -20,6 +20,3 @@ export function authenticateToken(req, res, next) {
 }
 
 export { JWT_SECRET }
-
-
-

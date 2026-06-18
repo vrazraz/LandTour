@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import axios from 'axios'
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Image, 
-  Users, 
+import {
+  LayoutDashboard,
+  FileText,
+  Image,
+  Users,
   LogOut,
   Upload,
   Trash2,
@@ -93,8 +93,8 @@ function AdminGallery() {
       const response = await axios.patch(`/api/upload/${id}/toggle`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       })
-      
-      setImages(prev => prev.map(img => 
+
+      setImages(prev => prev.map(img =>
         img.id === id ? { ...img, is_active: response.data.is_active } : img
       ))
     } catch (error) {
@@ -116,7 +116,7 @@ function AdminGallery() {
     e.preventDefault()
     e.stopPropagation()
     setDragActive(false)
-    
+
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       handleUpload(Array.from(e.dataTransfer.files))
     }
@@ -171,7 +171,7 @@ function AdminGallery() {
           </h1>
 
           {/* Upload Zone */}
-          <div 
+          <div
             className={`upload-zone ${dragActive ? 'upload-zone--active' : ''}`}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
@@ -201,7 +201,7 @@ function AdminGallery() {
           {/* Gallery Grid */}
           <div className="admin-card" style={{ marginTop: 'var(--space-xl)' }}>
             <h3 className="admin-card__title">Загруженные изображения ({images.length})</h3>
-            
+
             {loading ? (
               <p style={{ textAlign: 'center', padding: 'var(--space-xl)', color: 'var(--color-stone)' }}>
                 Загрузка...
@@ -213,24 +213,24 @@ function AdminGallery() {
             ) : (
               <div className="gallery-admin-grid">
                 {images.map(image => (
-                  <div 
-                    key={image.id} 
+                  <div
+                    key={image.id}
                     className="gallery-admin-item"
                     style={{ opacity: image.is_active === 0 ? 0.5 : 1 }}
                   >
-                    <img 
-                      src={`/uploads/${image.filename}`} 
+                    <img
+                      src={`/uploads/${image.filename}`}
                       alt={image.original_name}
                     />
                     <div className="gallery-admin-item__actions">
-                      <button 
+                      <button
                         className="gallery-admin-item__btn"
                         onClick={() => handleToggle(image.id)}
                         title={image.is_active ? 'Скрыть' : 'Показать'}
                       >
                         {image.is_active === 0 ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
-                      <button 
+                      <button
                         className="gallery-admin-item__btn gallery-admin-item__btn--delete"
                         onClick={() => handleDelete(image.id)}
                         title="Удалить"
@@ -250,6 +250,3 @@ function AdminGallery() {
 }
 
 export default AdminGallery
-
-
-

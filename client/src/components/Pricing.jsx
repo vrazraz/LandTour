@@ -44,13 +44,13 @@ function Pricing({ content, onBookClick }) {
                 </span>
                 <span className="pricing__currency">₽/чел</span>
               </div>
-              
+
               <p className="pricing__note">
                 {content?.price_note || 'Группа до 10 человек! Успейте забронировать'}
               </p>
 
-              <button 
-                onClick={onBookClick} 
+              <button
+                onClick={onBookClick}
                 className="btn btn--primary btn--large pricing__cta"
               >
                 Хочу в тур
@@ -68,6 +68,3 @@ function Pricing({ content, onBookClick }) {
 }
 
 export default Pricing
-
-
-

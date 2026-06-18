@@ -13,7 +13,7 @@ let db = null
 
 async function initSqlJsDb() {
   const SQL = await initSqlJs()
-  
+
   // Load existing database or create new one
   if (fs.existsSync(dbPath)) {
     const buffer = fs.readFileSync(dbPath)
@@ -21,7 +21,7 @@ async function initSqlJsDb() {
   } else {
     db = new SQL.Database()
   }
-  
+
   return db
 }
 
@@ -72,7 +72,7 @@ export async function initDatabase() {
 
   // Check if admin user exists
   const adminResult = db.exec("SELECT id FROM users WHERE username = 'admin'")
-  
+
   if (adminResult.length === 0 || adminResult[0].values.length === 0) {
     const hashedPassword = bcrypt.hashSync('admin123', 10)
     db.run('INSERT INTO users (username, password) VALUES (?, ?)', ['admin', hashedPassword])
@@ -82,7 +82,7 @@ export async function initDatabase() {
   // Initialize default content if empty
   const contentResult = db.exec('SELECT COUNT(*) as count FROM content')
   const contentCount = contentResult[0]?.values[0]?.[0] || 0
-  
+
   if (contentCount === 0) {
     const defaultContent = [
       { key: 'hero_title', value: 'Авторский тур в Адыгею «Дыхание гор»' },
@@ -101,7 +101,7 @@ export async function initDatabase() {
       { key: 'telegram', value: 'https://t.me/travellab' },
       { key: 'whatsapp', value: 'https://wa.me/79991234567' },
       { key: 'instagram', value: 'https://instagram.com/travellab' },
-      
+
       // Benefits
       { key: 'benefit_1_title', value: 'Полная перезагрузка' },
       { key: 'benefit_1_text', value: 'Отключитесь от суеты и восстановите силы в окружении величественных гор' },
@@ -111,7 +111,7 @@ export async function initDatabase() {
       { key: 'benefit_3_text', value: 'Опытный гид, продуманная логистика и уютное размещение' },
       { key: 'benefit_4_title', value: 'Рефлексия и планы' },
       { key: 'benefit_4_text', value: 'Время для себя: подвести итоги года и построить планы на будущее' },
-      
+
       // Program days
       { key: 'day_1_title', value: 'День 1: Знакомство' },
       { key: 'day_1_activities', value: 'Встреча в Краснодаре, трансфер в горы, заселение, приветственный ужин от шефа, знакомство с группой у камина' },
@@ -119,7 +119,7 @@ export async function initDatabase() {
       { key: 'day_2_activities', value: 'Завтрак, поход на плато Лаго-Наки, обед-пикник с видом на Фишт и Оштен, посещение пещер, баня/чан, гастро-ужин' },
       { key: 'day_3_title', value: 'День 3: Завершение' },
       { key: 'day_3_activities', value: 'Поздний завтрак, прогулка, дегустация местных сыров и вин, обед, трансфер в Краснодар' },
-      
+
       // Included items
       { key: 'included_items', value: JSON.stringify([
         'Трансфер из Краснодара и обратно',
@@ -135,13 +135,13 @@ export async function initDatabase() {
     for (const item of defaultContent) {
       db.run('INSERT INTO content (key, value) VALUES (?, ?)', [item.key, item.value])
     }
-    
+
     console.log('Default content initialized')
   }
 
   // Save database to file
   saveDatabase()
-  
+
   console.log('Database initialized successfully')
 }
 

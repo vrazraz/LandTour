@@ -17,9 +17,9 @@ function Footer({ content }) {
 
           <div className="footer__social">
             {content?.telegram && (
-              <a 
-                href={content.telegram} 
-                target="_blank" 
+              <a
+                href={content.telegram}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="footer__social-link"
                 aria-label="Telegram"
@@ -28,9 +28,9 @@ function Footer({ content }) {
               </a>
             )}
             {content?.whatsapp && (
-              <a 
-                href={content.whatsapp} 
-                target="_blank" 
+              <a
+                href={content.whatsapp}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="footer__social-link"
                 aria-label="WhatsApp"
@@ -39,9 +39,9 @@ function Footer({ content }) {
               </a>
             )}
             {content?.instagram && (
-              <a 
-                href={content.instagram} 
-                target="_blank" 
+              <a
+                href={content.instagram}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="footer__social-link"
                 aria-label="Instagram"
@@ -61,6 +61,3 @@ function Footer({ content }) {
 }
 
 export default Footer
-
-
-

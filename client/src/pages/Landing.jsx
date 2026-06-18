@@ -55,19 +55,19 @@ function Landing() {
   return (
     <div className="landing">
       <Header onBookClick={openModal} />
-      
+
       <main>
         <Hero content={content} onBookClick={openModal} />
         <About content={content} />
         <Program content={content} />
         <Pricing content={content} onBookClick={openModal} />
         <Gallery images={content?.gallery || []} />
-        <ContactForm 
-          content={content} 
+        <ContactForm
+          content={content}
           onSuccess={handleFormSuccess}
         />
       </main>
-      
+
       <Footer content={content} />
 
       <Modal isOpen={isModalOpen} onClose={closeModal}>
@@ -81,8 +81,8 @@ function Landing() {
             </button>
           </div>
         ) : (
-          <BookingForm 
-            content={content} 
+          <BookingForm
+            content={content}
             onSuccess={handleFormSuccess}
           />
         )}
@@ -92,6 +92,3 @@ function Landing() {
 }
 
 export default Landing
-
-
-

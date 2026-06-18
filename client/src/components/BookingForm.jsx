@@ -20,7 +20,7 @@ function BookingForm({ content, onSuccess }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!formData.name.trim()) {
       setError('Введите ваше имя')
       return
@@ -40,7 +40,7 @@ function BookingForm({ content, onSuccess }) {
         name: formData.name.trim(),
         phone: formData.phone
       })
-      
+
       setFormData({ name: '', phone: '' })
       onSuccess?.()
     } catch (err) {
@@ -106,8 +106,8 @@ function BookingForm({ content, onSuccess }) {
 
         {error && <p className="booking-form__error">{error}</p>}
 
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           className="btn btn--primary btn--large booking-form__submit"
           disabled={loading}
         >
@@ -130,6 +130,3 @@ function BookingForm({ content, onSuccess }) {
 }
 
 export default BookingForm
-
-
-

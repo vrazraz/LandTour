@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import axios from 'axios'
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Image, 
-  Users, 
+import {
+  LayoutDashboard,
+  FileText,
+  Image,
+  Users,
   LogOut,
   Download,
   Check,
@@ -51,8 +51,8 @@ function AdminLeads() {
       await axios.patch(`/api/leads/${id}`, { status }, {
         headers: { Authorization: `Bearer ${token}` }
       })
-      
-      setLeads(prev => prev.map(lead => 
+
+      setLeads(prev => prev.map(lead =>
         lead.id === id ? { ...lead, status } : lead
       ))
     } catch (error) {
@@ -153,27 +153,27 @@ function AdminLeads() {
 
           <div className="admin-toolbar">
             <div className="admin-toolbar__filters">
-              <button 
+              <button
                 className={`filter-btn ${filter === 'all' ? 'filter-btn--active' : ''}`}
                 onClick={() => setFilter('all')}
               >
                 Все ({statusCounts.all})
               </button>
-              <button 
+              <button
                 className={`filter-btn ${filter === 'new' ? 'filter-btn--active' : ''}`}
                 onClick={() => setFilter('new')}
               >
                 <Clock size={14} />
                 Новые
               </button>
-              <button 
+              <button
                 className={`filter-btn ${filter === 'processed' ? 'filter-btn--active' : ''}`}
                 onClick={() => setFilter('processed')}
               >
                 <Check size={14} />
                 Обработанные
               </button>
-              <button 
+              <button
                 className={`filter-btn ${filter === 'cancelled' ? 'filter-btn--active' : ''}`}
                 onClick={() => setFilter('cancelled')}
               >
@@ -224,8 +224,8 @@ function AdminLeads() {
                           value={lead.status}
                           onChange={(e) => updateStatus(lead.id, e.target.value)}
                           className={`status-badge status-badge--${lead.status}`}
-                          style={{ 
-                            border: 'none', 
+                          style={{
+                            border: 'none',
                             cursor: 'pointer',
                             background: 'transparent',
                             fontWeight: 500
@@ -247,14 +247,14 @@ function AdminLeads() {
                       </td>
                       <td>
                         <div className="action-buttons">
-                          <button 
+                          <button
                             className="action-btn"
                             onClick={() => updateStatus(lead.id, 'processed')}
                             title="Отметить как обработанную"
                           >
                             <Check size={18} />
                           </button>
-                          <button 
+                          <button
                             className="action-btn action-btn--danger"
                             onClick={() => deleteLead(lead.id)}
                             title="Удалить"
@@ -276,6 +276,3 @@ function AdminLeads() {
 }
 
 export default AdminLeads
-
-
-

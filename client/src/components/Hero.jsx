@@ -5,8 +5,8 @@ function Hero({ content, onBookClick }) {
   return (
     <section className="hero">
       <div className="hero__background">
-        <img 
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80" 
+        <img
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80"
           alt="Горы Адыгеи"
           className="hero__image"
         />
@@ -18,7 +18,7 @@ function Hero({ content, onBookClick }) {
           <h1 className="hero__title">
             {content?.hero_title || 'Авторский тур в Адыгею «Дыхание гор»'}
           </h1>
-          
+
           <p className="hero__subtitle">
             {content?.hero_subtitle || 'Полная перезагрузка в объятиях природы и тишины'}
           </p>
@@ -52,4 +52,3 @@ function Hero({ content, onBookClick }) {
 }
 
 export default Hero
-

@@ -24,9 +24,9 @@ router.post('/', (req, res) => {
       'INSERT INTO leads (name, phone) VALUES (?, ?)'
     ).run(name.trim(), phone.trim())
 
-    res.status(201).json({ 
+    res.status(201).json({
       message: 'Заявка успешно отправлена',
-      id: result.lastInsertRowid 
+      id: result.lastInsertRowid
     })
   } catch (error) {
     console.error('Submit lead error:', error)
@@ -38,22 +38,22 @@ router.post('/', (req, res) => {
 router.get('/', authenticateToken, (req, res) => {
   try {
     const { status, limit = 50, offset = 0 } = req.query
-    
+
     let leads
     let total
-    
+
     if (status && status !== 'all') {
       leads = db.prepare(
         'SELECT * FROM leads WHERE status = ? ORDER BY created_at DESC LIMIT ? OFFSET ?'
       ).all(status, Number(limit), Number(offset))
-      
+
       const countResult = db.prepare('SELECT COUNT(*) as total FROM leads WHERE status = ?').get(status)
       total = countResult?.total || 0
     } else {
       leads = db.prepare(
         'SELECT * FROM leads ORDER BY created_at DESC LIMIT ? OFFSET ?'
       ).all(Number(limit), Number(offset))
-      
+
       const countResult = db.prepare('SELECT COUNT(*) as total FROM leads').get()
       total = countResult?.total || 0
     }

@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import axios from 'axios'
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Image, 
-  Users, 
+import {
+  LayoutDashboard,
+  FileText,
+  Image,
+  Users,
   LogOut,
   ExternalLink,
   Bell,
@@ -73,29 +73,29 @@ function AdminDashboard() {
           </div>
 
           <nav className="admin-header__nav">
-            <Link 
-              to="/admin" 
+            <Link
+              to="/admin"
               className={`admin-header__link ${isActive('/admin') ? 'admin-header__link--active' : ''}`}
             >
               <LayoutDashboard size={18} />
               <span>Главная</span>
             </Link>
-            <Link 
-              to="/admin/content" 
+            <Link
+              to="/admin/content"
               className={`admin-header__link ${isActive('/admin/content') ? 'admin-header__link--active' : ''}`}
             >
               <FileText size={18} />
               <span>Контент</span>
             </Link>
-            <Link 
-              to="/admin/gallery" 
+            <Link
+              to="/admin/gallery"
               className={`admin-header__link ${isActive('/admin/gallery') ? 'admin-header__link--active' : ''}`}
             >
               <Image size={18} />
               <span>Галерея</span>
             </Link>
-            <Link 
-              to="/admin/leads" 
+            <Link
+              to="/admin/leads"
               className={`admin-header__link ${isActive('/admin/leads') ? 'admin-header__link--active' : ''}`}
             >
               <Users size={18} />
@@ -165,7 +165,7 @@ function AdminDashboard() {
 
           <div className="admin-card">
             <h3 className="admin-card__title">Последние заявки</h3>
-            
+
             {recentLeads.length > 0 ? (
               <table className="admin-table">
                 <thead>
@@ -214,6 +214,3 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard
-
-
-

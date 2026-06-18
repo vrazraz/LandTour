@@ -22,7 +22,7 @@ function AdminLogin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!formData.username || !formData.password) {
       setError('Заполните все поля')
       return
@@ -102,8 +102,8 @@ function AdminLogin() {
 
           {error && <div className="admin-error">{error}</div>}
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             className="btn btn--primary admin-login__submit"
             disabled={loading}
           >
@@ -120,5 +120,3 @@ function AdminLogin() {
 }
 
 export default AdminLogin
-
-
