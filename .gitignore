@@ -1,20 +1,10 @@
-# Dependencies
+# Dependencies (none required to run the game)
 node_modules/
-
-# Build outputs
-client/dist/
-
-# Database
-server/database/*.sqlite
-
-# Uploads
-server/uploads/*
-!server/uploads/.gitkeep
+package-lock.json
 
 # Environment files
 .env
 .env.local
-.env.*.local
 
 # Logs
 *.log
@@ -34,10 +24,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
-
-# Old/backup directories
-LendTour/
-landos/
-
-
-
+_test*.mjs
+_play*.mjs
+_diag*.mjs
+_enemy*.mjs
+_touch*.mjs
