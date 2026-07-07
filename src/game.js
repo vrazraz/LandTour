@@ -23,7 +23,6 @@ class Game {
     this.score = 0;
     this.over = false;
     this.shootTimer = 0;
-    this._prevBreak = false;
 
     this.player.reset();
 
@@ -31,6 +30,8 @@ class Game {
     const base = new Platform(this, this.W / 2, this.H - 60, PLAT.NORMAL, false);
     this.platforms.push(base);
     this.topY = base.y;
+    // якорь гарантированного пути: последняя твёрдая платформа цепочки
+    this.lastSolid = { x: base.x, y: base.y };
 
     this.ensurePlatforms();
   }
@@ -55,26 +56,56 @@ class Game {
     }
   }
 
+  // Максимальный горизонтальный сдвиг, достижимый при прыжке на dy вверх:
+  // приземление происходит на втором пересечении высоты dy (при падении).
+  reachX(dy) {
+    const disc = Math.max(0, CFG.JUMP_V * CFG.JUMP_V - 2 * CFG.GRAVITY * dy);
+    const t = (CFG.JUMP_V + Math.sqrt(disc)) / CFG.GRAVITY;
+    // запас 0.6 на разгон/торможение; ширина платформы добавляет свои ±
+    return Math.max(60, CFG.MOVE_SPEED * t * 0.6);
+  }
+
   // Гарантируем платформы выше верхней кромки экрана.
+  // Инвариант: каждая новая опорная (твёрдая) платформа достижима прыжком
+  // с предыдущей опорной — всегда существует минимум один путь наверх.
   ensurePlatforms() {
+    const halfW = CFG.PLAT_W / 2;
     while (this.topY > -CFG.GAP_MAX) {
       const diff = this.difficulty();
       const gap = rand(CFG.GAP_MIN, lerp(CFG.GAP_MIN + 28, CFG.GAP_MAX, diff));
       const y = this.topY - gap;
-      const x = rand(CFG.PLAT_W / 2, this.W - CFG.PLAT_W / 2);
 
-      const p = makePlatform(this, x, y, diff);
-      // не допускаем две ломающихся подряд (иначе недостижимо)
-      if (p.type === PLAT.BREAK && this._prevBreak) { p.type = PLAT.NORMAL; p.vx = 0; }
-      this._prevBreak = (p.type === PLAT.BREAK);
-
+      // Опорная платформа цепочки: никогда не ломающаяся,
+      // x — в пределах горизонтальной досягаемости от предыдущей опорной.
+      const p = makePlatform(this, 0, y, diff);
+      if (p.type === PLAT.BREAK) p.type = PLAT.NORMAL;
+      let reach = this.reachX(this.lastSolid.y - y);
+      if (p.type === PLAT.MOVING) reach *= 0.8;   // едет — целиться сложнее
+      const lo = clamp(this.lastSolid.x - reach, halfW, this.W - halfW);
+      const hi = clamp(this.lastSolid.x + reach, halfW, this.W - halfW);
+      p.x = rand(lo, hi);
       this.platforms.push(p);
-      this.topY = y;
+      this.lastSolid = { x: p.x, y: y };
 
-      // изредка враг над платформой
-      if (this.score > 1600 && this.enemies.length < 2 && chance(lerp(0, 0.14, diff))) {
-        this.enemies.push(new Enemy(this, rand(CFG.ENEMY_W, this.W - CFG.ENEMY_W), y - rand(24, 56)));
+      // Ломающиеся — только как дополнительный (обманный) путь в стороне,
+      // никогда не единственная ступенька.
+      if (chance(lerp(0.06, 0.30, diff))) {
+        const bx = rand(halfW, this.W - halfW);
+        if (Math.abs(bx - p.x) > CFG.PLAT_W * 1.2) {
+          this.platforms.push(new Platform(this, bx, y + gap * rand(0.35, 0.65), PLAT.BREAK, false));
+        }
       }
+
+      // изредка враг — в стороне от опорной платформы, чтобы не запирал путь
+      if (this.score > 1600 && this.enemies.length < 2 && chance(lerp(0, 0.14, diff))) {
+        let ex = rand(CFG.ENEMY_W, this.W - CFG.ENEMY_W);
+        if (Math.abs(ex - p.x) < 110) {
+          ex = clamp(p.x + (p.x < this.W / 2 ? 160 : -160), CFG.ENEMY_W, this.W - CFG.ENEMY_W);
+        }
+        this.enemies.push(new Enemy(this, ex, y - rand(24, 56)));
+      }
+
+      this.topY = y;
     }
   }
 
@@ -88,6 +119,7 @@ class Game {
       if (s.y > this.H) s.y -= this.H;
     }
     this.topY += dy;
+    this.lastSolid.y += dy;
     this.score += dy;
     this.ensurePlatforms();
   }
